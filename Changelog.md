@@ -6,7 +6,20 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [0.4.0] — not yet tested on hardware
+## [0.4.1] — 2026-12-19
+
+### Changed
+- The portal stops **3 s** after a successful connection (`STOP_DELAY_MS`; 10 s until 0.4.0): the
+  page shows "Connected" at its next status poll (every 1.5 s), and the phones leave the network
+  when it is gone — a longer wait only kept the phone on a network without Internet.
+
+### Tested
+- 0.4.0 on ESP32-C6 (ESP-IDF 5.5.6), 2026-12-18/19: no stored network → the portal, the sign-in
+  window on iOS, network chosen → connected, the portal stops 10 s later; the stored network
+  forgotten → the portal again; the idle limit (15 min) → `PORTAL_TIMEOUT`, radio off — a phone
+  that joins and leaves restarts the count. The access point only mode was not tested.
+
+## [0.4.0] — the portal and the idle limit tested on hardware (see 0.4.1)
 
 ### Changed
 - The SoftAP name `<prefix>-xxxxxx` is taken from the device's **base MAC** (`ESP_MAC_BASE`, the one

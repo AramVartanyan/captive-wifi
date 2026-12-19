@@ -13,7 +13,8 @@ Wi-Fi station management with a captive-portal fallback for **ESP-IDF 5.x**.
 
 Created by Aram Vartanyan, (C) 2026. MIT licence (see [LICENSE](LICENSE)).
 
-**Version:** 0.4.0 (not yet tested on hardware) — 0.3.0 tested on hardware: ESP32-S3 (ESP-IDF 5.5.4) in solar-heater-hap; 0.2.0 on
+**Version:** 0.4.1 (the 3 s stop after a connection not yet tested on hardware) — 0.4.0: the portal and its idle
+limit tested on hardware, ESP32-C6 (ESP-IDF 5.5.6), the access point only mode not yet; 0.3.0 tested on hardware: ESP32-S3 (ESP-IDF 5.5.4) in solar-heater-hap; 0.2.0 on
 ESP32-S2 (ESP-IDF 5.5.4) in [mppt-1k](https://github.com/AramVartanyan/mppt-1k).
 
 ## Features
@@ -30,7 +31,7 @@ ESP32-S2 (ESP-IDF 5.5.4) in [mppt-1k](https://github.com/AramVartanyan/mppt-1k).
   - web page: scanned networks with signal strength, password field, connect button, status.
 - The chosen network is tried **while the portal stays up**; if it does not connect, the previously
   stored network is put back, so a typo never replaces a working network.
-- After a successful connection the portal stops (10 s later) and the device stays in STA — **no reboot**.
+- After a successful connection the portal stops (3 s later; 10 s until 0.4.0) and the device stays in STA — **no reboot**.
 - Optional (0.4.0): with no stored network the portal closes and the radio goes off after a time
   without any client (`CONFIG_CAPTIVE_WIFI_PORTAL_IDLE_MIN`, off by default).
 - **Access point only** (0.4.0, `CONFIG_CAPTIVE_WIFI_AP_ONLY`, off by default — only for a firmware
