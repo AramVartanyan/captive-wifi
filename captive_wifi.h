@@ -22,7 +22,7 @@
 extern "C" {
 #endif
 
-#define CAPTIVE_WIFI_VERSION "0.4.0"
+#define CAPTIVE_WIFI_VERSION "0.4.1"
 
 typedef enum {
     CAPTIVE_WIFI_EVT_STA_CONNECTED = 0,   /* got IP */

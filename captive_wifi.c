@@ -26,7 +26,7 @@ static const char *TAG = "captive_wifi";
 #define SCAN_MAX            20
 #define CONNECT_TIMEOUT_MS  30000   /* portal: give up on a connection attempt */
 #define CONNECT_TRIES       3       /* portal: disconnects before giving up */
-#define STOP_DELAY_MS       10000   /* portal: keep the page up after success */
+#define STOP_DELAY_MS       3000    /* portal: keep the page up after success (10 s until 0.4.0) */
 #define KICK_DELAY_MS       5000    /* portal: safety-net connect if the driver did not go on by itself */
 #define WORKER_PERIOD_MS    500
 #define RETRY_BURST         CONFIG_CAPTIVE_WIFI_RETRY_BURST
@@ -465,7 +465,7 @@ static esp_err_t connect_post(httpd_req_t *req)
     s_try_reason = 0;
     s_restore_pending = false;              /* this attempt sets its own network */
     s_try_started = xTaskGetTickCount();
-    s_stop_at = 0;                          /* a second network chosen within the 10 s after a success */
+    s_stop_at = 0;                          /* a second network chosen within STOP_DELAY_MS after a success */
     s_try = TRY_CONNECTING;
     ESP_LOGI(TAG, "portal: connecting to %s", s_try_ssid);
 
